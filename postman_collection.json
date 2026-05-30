@@ -1,0 +1,134 @@
+{
+  "info": {
+    "name": "GitHub Profile Analyzer API",
+    "_postman_id": "github-analyzer-collection-v1",
+    "description": "Complete Postman collection for the GitHub Profile Analyzer API.\n\nSet the `base_url` variable to your server (e.g. http://localhost:3000 or your Render URL).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "username",
+      "value": "torvalds",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{base_url}}/", "host": ["{{base_url}}"], "path": [""] },
+        "description": "Verify the API is running and see available endpoints."
+      }
+    },
+    {
+      "name": "Analyze Profile",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{base_url}}/api/profiles/{{username}}/analyze",
+          "host": ["{{base_url}}"],
+          "path": ["api", "profiles", "{{username}}", "analyze"]
+        },
+        "description": "Fetch a GitHub user's public data, compute all metrics and scores, then store in MySQL.\n\nRe-calling this endpoint refreshes the stored data."
+      }
+    },
+    {
+      "name": "Get All Profiles (Default)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/profiles",
+          "host": ["{{base_url}}"],
+          "path": ["api", "profiles"]
+        }
+      }
+    },
+    {
+      "name": "Get All Profiles (Sorted by Followers)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/profiles?sortBy=followers&order=DESC&page=1&limit=5",
+          "host": ["{{base_url}}"],
+          "path": ["api", "profiles"],
+          "query": [
+            { "key": "sortBy", "value": "followers" },
+            { "key": "order", "value": "DESC" },
+            { "key": "page", "value": "1" },
+            { "key": "limit", "value": "5" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get All Profiles (Sorted by Influence Score)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/profiles?sortBy=influence_score&order=DESC",
+          "host": ["{{base_url}}"],
+          "path": ["api", "profiles"],
+          "query": [
+            { "key": "sortBy", "value": "influence_score" },
+            { "key": "order", "value": "DESC" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Search Profiles",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/profiles?q=linus",
+          "host": ["{{base_url}}"],
+          "path": ["api", "profiles"],
+          "query": [{ "key": "q", "value": "linus" }]
+        },
+        "description": "Search by username, name, or location."
+      }
+    },
+    {
+      "name": "Get Single Profile",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/profiles/{{username}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "profiles", "{{username}}"]
+        },
+        "description": "Returns the stored profile including all repositories."
+      }
+    },
+    {
+      "name": "Delete Profile",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{base_url}}/api/profiles/{{username}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "profiles", "{{username}}"]
+        },
+        "description": "Removes the profile and all its repository rows from the database."
+      }
+    },
+    {
+      "name": "Global Statistics",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/stats",
+          "host": ["{{base_url}}"],
+          "path": ["api", "stats"]
+        },
+        "description": "Aggregated statistics across all stored profiles — totals, averages, top profiles, most common languages."
+      }
+    }
+  ]
+}
